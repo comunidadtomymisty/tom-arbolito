@@ -1,0 +1,270 @@
+* { box-sizing: border-box; }
+:root { color-scheme: dark; font-family: system-ui, sans-serif; --oro: #ffe6a5; --verde: #123b2c; }
+body { margin: 0; min-height: 100vh; min-height: 100svh; display: grid; place-items: center; background: radial-gradient(ellipse at top, #285a40, #071b14 80%); color: #fff8e5; }
+.juego { width: min(100%, 510px, calc((100svh - 66px) * 941 / 1672)); text-align: center; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+.consigna { margin: 0; min-height: 34px; display: grid; place-items: center; padding: 5px 2px; font-weight: 750; font-size: clamp(11px, 3.4vw, 15px); color: var(--oro); }
+footer { min-height: 24px; padding: 4px 2px; font-size: 11px; color: #fff1d0; }
+.partida { position: relative; width: 100%; aspect-ratio: 941 / 1672; isolation: isolate; overflow: hidden; border-radius: 12px; box-shadow: 0 8px 30px #0007; background: #502819; }
+.escena, .resultado, .premio { position: absolute; inset: 0; }
+.arte { display: block; width: 100%; height: 100%; object-fit: contain; }
+.opcion { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.adorno, .reclamar { position: absolute; display: block; background: transparent; border: 0; border-radius: 16px; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+/* Posiciones medidas sobre jueguito.png (941 × 1672). */
+.adorno { width: 30%; height: 15.6%; }
+.estrella { left: 3%; top: 66.8%; }
+.bola { left: 35%; top: 66.8%; }
+.baston { left: 67%; top: 66.8%; }
+.campana { left: 3%; top: 82.7%; }
+.copo { left: 35%; top: 82.7%; }
+.mono { left: 67%; top: 82.7%; }
+.adorno:active, .reclamar:active { background: #ffe4a326; }
+@media (hover: hover) { .adorno:hover { background: #ffe4a31a; box-shadow: inset 0 0 22px #ffe9a65c; } }
+.reclamar:focus-visible { outline: 3px solid white; outline-offset: -3px; }
+.resultado, .premio { display: none; }
+.opcion:checked ~ .escena { visibility: hidden; }
+.opcion:checked ~ .resultado { display: block; }
+.partida:has(.opcion:checked) .opcion { visibility: hidden; }
+.juego:has(.opcion:checked) .consigna { visibility: hidden; }
+.premio { animation: magia .55s ease-out both; }
+.premio::after { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at 60% 42%, #fff9d9, #ffdb7d55 48%, transparent 78%); pointer-events: none; animation: destello .7s ease-out both; }
+.reclamar { left: 10%; width: 80%; top: 88.7%; height: 10%; z-index: 1; }
+#estrella:checked ~ .resultado .premio-estrella { display: block; }
+#estrella:focus-visible ~ .escena .estrella { outline: 3px solid white; outline-offset: -3px; }
+#bola:checked ~ .resultado .premio-bola { display: block; }
+#bola:focus-visible ~ .escena .bola { outline: 3px solid white; outline-offset: -3px; }
+#baston:checked ~ .resultado .premio-baston { display: block; }
+#baston:focus-visible ~ .escena .baston { outline: 3px solid white; outline-offset: -3px; }
+#campana:checked ~ .resultado .premio-campana { display: block; }
+#campana:focus-visible ~ .escena .campana { outline: 3px solid white; outline-offset: -3px; }
+#copo:checked ~ .resultado .premio-copo { display: block; }
+#copo:focus-visible ~ .escena .copo { outline: 3px solid white; outline-offset: -3px; }
+#mono:checked ~ .resultado .premio-mono { display: block; }
+#mono:focus-visible ~ .escena .mono { outline: 3px solid white; outline-offset: -3px; }
+
+@keyframes magia { from { opacity: .2; transform: scale(1.025); } to { opacity: 1; transform: scale(1); } }
+@keyframes destello { from { opacity: .85; } to { opacity: 0; } }
+/* Pantalla de carga visual: no requiere JavaScript. */
+.carga { position: fixed; inset: 0; z-index: 10; display: grid; place-items: center; overflow: hidden; text-align: center; background: radial-gradient(ellipse at 50% 37%, #315b40, #102d24 60%, #061b15); animation: cerrar-carga .45s 2.05s forwards; }
+.carga-contenido { position: relative; width: min(82vw, 335px); padding: 25px 8px; }
+.marca { letter-spacing: .21em; font-size: 11px; font-weight: 800; color: #ffe3a2; }
+.arbol-carga { position: relative; width: 160px; margin: 15px auto 0; font-size: 106px; line-height: 1.2; filter: drop-shadow(0 0 18px #f6cf5b65); }
+.arbol-carga i { position: absolute; font-style: normal; color: #ffe99a; font-size: 24px; animation: brillar 1s infinite alternate; }
+.arbol-carga i:nth-of-type(1) { top: 12%; left: 4%; }
+.arbol-carga i:nth-of-type(2) { top: 43%; right: 0; animation-delay: .3s; }
+.arbol-carga i:nth-of-type(3) { bottom: 2%; left: 12%; animation-delay: .6s; }
+.titulo-carga { font-size: clamp(32px, 10vw, 48px); font-weight: 950; line-height: 1; margin: 13px 0 22px; color: #fff8e6; text-shadow: 0 3px #8f1d20, 0 6px 16px #0008; }
+.titulo-carga b { color: #ffcf60; }
+.carga-texto { font-weight: 700; font-size: 14px; margin: 0 0 12px; }
+.barra { height: 12px; border: 1px solid #e2bc64; border-radius: 999px; padding: 2px; overflow: hidden; background: #061c14; box-shadow: 0 0 18px #ffca4930; }
+.barra span { display: block; height: 100%; width: 100%; border-radius: inherit; transform-origin: left; background: linear-gradient(90deg,#c92f39,#ffda73); animation: progreso 1.9s ease-out both; }
+.carga-detalle { font-size: 11px; color: #f1dba9; margin-top: 13px; }
+.nieve { position: absolute; inset: -45px 0 0; pointer-events: none; opacity: .7; background-image: radial-gradient(circle, #fff 1.5px, transparent 2px), radial-gradient(circle, #fff9de 1px, transparent 2px); background-size: 79px 93px, 47px 61px; background-position: 10px 15px, 23px 31px; animation: nevar 5s linear infinite; mask-image: linear-gradient(#000, #0006); }
+@keyframes nevar { to { transform: translateY(45px); } }
+@keyframes brillar { from { opacity: .35; transform: scale(.75); } to { opacity: 1; transform: scale(1.2); } }
+@keyframes progreso { from { transform: scaleX(.04); } to { transform: scaleX(1); } }
+@keyframes cerrar-carga { to { opacity: 0; visibility: hidden; pointer-events: none; } }
+@media (max-width: 600px) and (orientation: portrait) { .juego { max-width: 100%; } }
+@media (prefers-reduced-motion: reduce) { .carga { animation: cerrar-carga .01s .1s forwards; } .nieve, .arbol-carga i, .barra span, .premio, .premio::after { animation: none; } .premio::after { display: none; } }
+
+/* ===== ACABADO NAVIDEÑO: EFECTOS VISUALES ===== */
+body {
+  background: radial-gradient(ellipse at 50% 12%, #355f43 0%, #122c24 42%, #071710 82%);
+  overflow-x: hidden;
+}
+.juego { position: relative; }
+.partida {
+  border-radius: 14px;
+  box-shadow: 0 0 0 1px #ffdc8b80, 0 0 0 4px #ad7c3020,
+              0 0 38px #ffca4b20, 0 18px 55px #0009;
+}
+.consigna { text-shadow: 0 1px 4px #0009; letter-spacing: .01em; }
+footer { letter-spacing: .025em; }
+.escena, .premio { overflow: hidden; }
+/* Nieve y partículas sobre el fondo, sin alterar las zonas táctiles. */
+.ambiente { position: absolute; inset: 0; z-index: 3; pointer-events: none; overflow: hidden; }
+.ambiente > div { position: absolute; pointer-events: none; }
+.copos-lejanos, .copos-cercanos {
+  inset: -100px 0 0;
+  background-repeat: repeat;
+  mask-image: linear-gradient(#000 0%, #0009 49%, transparent 67%);
+  -webkit-mask-image: linear-gradient(#000 0%, #0009 49%, transparent 67%);
+}
+.copos-lejanos {
+  background-image: radial-gradient(circle at 12px 22px,#fff9e9ba 0 1px,transparent 1.8px),
+                    radial-gradient(circle at 58px 68px,#fff8 0 1px,transparent 1.7px);
+  background-size: 89px 100px;
+  animation: nieve-fina 14s linear infinite;
+  opacity: .65;
+}
+.copos-cercanos {
+  background-image: radial-gradient(circle at 32px 35px,#fff9 0 1.8px,transparent 3px),
+                    radial-gradient(circle at 91px 91px,#fff7 0 2px,transparent 3.3px);
+  background-size: 147px 100px;
+  animation: nieve-fina 8s linear infinite;
+  opacity: .48;
+}
+.polvo-magico {
+  inset: 12% 0 32%;
+  background: radial-gradient(ellipse at 64% 45%,#ffd47a20,transparent 58%),
+              radial-gradient(ellipse at 12% 10%,#ffdb8a1a,transparent 28%);
+  animation: ambiente-calido 5s ease-in-out infinite alternate;
+}
+.estrellas-magicas { inset: 0; }
+.estrellas-magicas i {
+  position: absolute; left: var(--x); top: var(--y); font-size: var(--s);
+  font-style: normal; line-height: 1; color: #fff5cd;
+  text-shadow: 0 0 5px #fff6c0,0 0 12px #ffb937;
+  animation: estrella-viva 3.8s var(--d) ease-in-out infinite;
+  opacity: 0;
+}
+/* Acabado luminoso de los adornos sin dibujar botones encima. */
+.adorno::after {
+  content: ''; position: absolute; inset: 9%; border-radius: 50%;
+  background: radial-gradient(ellipse,#fff2a323,transparent 68%);
+  opacity: 0; pointer-events: none;
+  animation: halo-suave 4.2s ease-in-out infinite;
+}
+.bola::after,.copo::after { animation-delay: -1.4s; }
+.baston::after,.mono::after { animation-delay: -2.8s; }
+.campana::after { animation-delay: -.7s; }
+/* Transición entre el juego y el resultado. */
+.premio { animation: revelacion .85s cubic-bezier(.2,.7,.25,1) both; }
+.premio::after {
+  z-index: 2;
+  background: radial-gradient(ellipse at 63% 37%,#fff8d9bd, #ffc96142 42%,transparent 72%);
+  animation: destello-suave .95s ease-out both;
+}
+/* Pantalla de carga: aro dorado y reflejo de la barra. */
+.carga {
+  background: radial-gradient(ellipse at 50% 39%,#31543b,#102c23 53%,#061611 90%);
+}
+.carga-contenido { isolation: isolate; }
+.carga-contenido::before {
+  content: ''; position: absolute; inset: 0 -8%; z-index: -1; pointer-events: none;
+  background: radial-gradient(ellipse at 50% 35%,#f6c85d21,transparent 65%);
+  animation: ambiente-calido 2.5s ease-in-out infinite alternate;
+}
+.arbol-carga { width: 166px; height: 166px; display: grid; place-items: center; }
+.arbol-carga::before {
+  content: ''; position: absolute; inset: 3px; border-radius: 50%;
+  border: 1px solid #ffe5a44d; border-top-color: #ffe6a5; border-right-color: #ffce65;
+  box-shadow: 0 0 18px #ffcf5429,inset 0 0 17px #ffcf541a;
+  animation: aro-giratorio 3s linear infinite;
+}
+.arbol-carga > span { animation: arbol-flotante 2.2s ease-in-out infinite; }
+.barra { height: 13px; box-shadow: 0 0 12px #ffcb5438; }
+.barra span { position: relative; overflow: hidden; background: linear-gradient(90deg,#b57621,#ffe7a0 65%,#ffce65); }
+.barra span::after {
+  content: ''; position: absolute; inset: 0; width: 45%;
+  background: linear-gradient(110deg,transparent,#fff9daaa,transparent);
+  animation: reflejo-carga 1s linear infinite;
+}
+@keyframes nieve-fina { from { transform: translateY(0); } to { transform: translateY(100px); } }
+@keyframes ambiente-calido { from { opacity: .4; } to { opacity: .9; } }
+@keyframes estrella-viva { 0%,100% { opacity: 0; transform: scale(.45) rotate(-12deg); } 38% { opacity: .85; transform: scale(1) rotate(0); } 65% { opacity: .12; transform: scale(.65) rotate(12deg); } }
+@keyframes halo-suave { 0%,100% { opacity: 0; } 50% { opacity: .55; } }
+@keyframes revelacion { from { opacity: .25; transform: scale(1.018); } to { opacity: 1; transform: scale(1); } }
+@keyframes destello-suave { from { opacity: .75; } to { opacity: 0; } }
+@keyframes aro-giratorio { to { transform: rotate(360deg); } }
+@keyframes arbol-flotante { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+@keyframes reflejo-carga { from { transform: translateX(-120%); } to { transform: translateX(260%); } }
+@media (prefers-reduced-motion: reduce) {
+  .ambiente *, .adorno::after, .premio, .premio::after,
+  .carga-contenido::before, .arbol-carga::before, .arbol-carga > span, .barra span::after { animation: none !important; }
+  .premio::after, .adorno::after, .estrellas-magicas { display: none; }
+  .copos-lejanos, .copos-cercanos { opacity: .25; }
+}
+
+/* ===== TRANSICIÓN MÁGICA LENTA AL ELEGIR UN ADORNO ===== */
+.partida { --destello-x: 50%; --destello-y: 75%; --duracion-magia: 2s; }
+.partida:has(#estrella:checked) { --destello-x: 18%; --destello-y: 75%; }
+.partida:has(#bola:checked) { --destello-x: 50%; --destello-y: 75%; }
+.partida:has(#baston:checked) { --destello-x: 82%; --destello-y: 75%; }
+.partida:has(#campana:checked) { --destello-x: 18%; --destello-y: 90%; }
+.partida:has(#copo:checked) { --destello-x: 50%; --destello-y: 90%; }
+.partida:has(#mono:checked) { --destello-x: 82%; --destello-y: 90%; }
+
+/* Conserva la escena original hasta que la luz cubra el cambio. */
+.opcion:checked ~ .escena {
+  visibility: visible;
+  pointer-events: none;
+  animation: despedir-escena 1.15s linear forwards;
+}
+.opcion:checked ~ .escena .adorno { pointer-events: none; }
+.opcion:checked ~ .resultado {
+  z-index: 1;
+  animation: revelar-resultado var(--duracion-magia) ease-in-out both;
+}
+.premio { animation: none; }
+.premio::after { display: none; }
+.opcion:checked ~ .resultado .reclamar {
+  animation: habilitar-reclamo var(--duracion-magia) linear both;
+}
+
+/* Luz dorada localizada, que crece y se disuelve una sola vez. */
+.partida::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  background: radial-gradient(circle at var(--destello-x) var(--destello-y),
+    #fff9e5 0%, #ffe7a4 12%, #ffcd65bb 30%, #f4a83d24 58%, transparent 78%);
+  transform-origin: var(--destello-x) var(--destello-y);
+}
+.partida:has(.opcion:checked)::after {
+  animation: luz-navidad var(--duracion-magia) ease-in-out both;
+}
+@keyframes despedir-escena {
+  0%, 99% { visibility: visible; }
+  100% { visibility: hidden; }
+}
+@keyframes revelar-resultado {
+  0%, 39% { visibility: hidden; opacity: 0; }
+  40% { visibility: visible; opacity: 0; }
+  57.5%, 100% { visibility: visible; opacity: 1; }
+}
+@keyframes luz-navidad {
+  0% { visibility: visible; opacity: 0; transform: scale(.08); }
+  20% { opacity: .65; transform: scale(.24); }
+  44% { opacity: .92; transform: scale(2.6); }
+  57% { opacity: .85; transform: scale(3.5); }
+  100% { visibility: hidden; opacity: 0; transform: scale(3.8); }
+}
+@keyframes habilitar-reclamo {
+  0%, 99% { visibility: hidden; pointer-events: none; }
+  100% { visibility: visible; pointer-events: auto; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .opcion:checked ~ .escena { animation: none; visibility: hidden; }
+  .opcion:checked ~ .resultado { animation: none; visibility: visible; opacity: 1; }
+  .opcion:checked ~ .resultado .reclamar { animation: none; visibility: visible; pointer-events: auto; }
+  .partida:has(.opcion:checked)::after { animation: none; visibility: hidden; }
+}
+
+
+/* ===== UN SOLO RECLAMO POR NAVEGADOR ===== */
+.partida.elegida .adorno { pointer-events: none; }
+.partida.restaurada .opcion:checked ~ .escena { animation: none; visibility: hidden; }
+.partida.restaurada .opcion:checked ~ .resultado { animation: none; visibility: visible; opacity: 1; }
+.partida.restaurada .opcion:checked ~ .resultado .reclamar { animation: none; visibility: visible; pointer-events: auto; }
+.partida.restaurada:has(.opcion:checked)::after { animation: none; visibility: hidden; opacity: 0; }
+.partida.reclamada .resultado .reclamar,
+.partida.sin-guardado .resultado .reclamar { display: none; pointer-events: none; animation: none; }
+.aviso-reclamo[hidden] { display: none; }
+.aviso-reclamo {
+  position: absolute; z-index: 6; left: 7%; right: 7%; bottom: 1.8%;
+  min-height: 10.5%; display: flex; align-items: center; justify-content: center;
+  gap: 8px; padding: 8px 10px; border: 1px solid #e8c979; border-radius: 18px;
+  background: linear-gradient(145deg,#173d2d,#0b231a);
+  box-shadow: 0 4px 18px #0009, inset 0 0 15px #ffe0a015;
+  color: #fff4d2; text-align: left;
+}
+.aviso-icono { flex: 0 0 auto; width: 29px; height: 29px; border: 1px solid #f5d17d; border-radius: 50%; display: grid; place-items: center; color: #ffe6a5; font-weight: 900; font-size: 17px; }
+.aviso-reclamo strong { display: block; font-size: clamp(12px,3.5vw,17px); line-height: 1.15; }
+.aviso-reclamo small { display: block; margin-top: 4px; font-size: clamp(10px,2.6vw,12px); line-height: 1.2; }
+.partida.sin-guardado .adorno { pointer-events: none; }
+.partida.sin-guardado .aviso-icono { display: none; }
